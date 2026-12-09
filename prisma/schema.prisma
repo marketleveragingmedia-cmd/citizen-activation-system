@@ -18,7 +18,7 @@ model Admin {
   email        String      @unique
   phone        String?
   passwordHash String
-  referralCode String?     @unique // Strategic Partner referral code (identifies them as activated with wallet activation complete)
+  referralCode String? // Strategic Partner referral code (identifies them as activated with wallet activation complete) - NOT unique to allow MzSamantha's code across multiple entry points
   subdomain    String?     @unique // Unique subdomain for routing (e.g., "john" -> john.citizenactivation.com)
   teamId       String?
   team         Team?       @relation("AdminTeam", fields: [teamId], references: [id])
@@ -79,7 +79,7 @@ model StrategicPartner {
   email             String          @unique
   passwordHash      String
   phone             String?
-  referralCode      String          @unique // Strategic Partner referral code (identifies them as activated)
+  referralCode      String // Strategic Partner referral code (identifies them as activated) - NOT unique to allow shared codes
   slotsUsed         Int             @default(0)
   slotsAvailable    Int             @default(3)
   customSlotLimit   Int? // Optional: Override default 3-slot limit (Main Admin can increase)
